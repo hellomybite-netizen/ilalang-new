@@ -1,16 +1,18 @@
+import { useTranslation } from '../../i18n/react';
 import { motion } from 'motion/react';
 import { team } from '../../data/team';
 
 export default function Team() {
+  const tr = useTranslation();
   return (
     <section className="bg-brand-dark text-brand-beige py-32 px-6 md:px-12">
       <div className="max-w-7xl mx-auto">
         <div className="mb-20">
           <span className="text-[10px] uppercase tracking-[0.3em] font-bold text-brand-lime mb-4 block">
-            Our Team
+            {tr("Our Team")}
           </span>
           <h2 className="text-4xl md:text-5xl font-display font-medium tracking-tighter text-brand-beige">
-            The People Behind Every Design
+            {tr("The People Behind Every Design")}
           </h2>
         </div>
 
@@ -18,7 +20,7 @@ export default function Team() {
           {team.map((group) => (
             <div key={group.group}>
               <h3 className="text-[11px] uppercase tracking-[0.4em] font-bold text-brand-lime mb-8">
-                {group.group}
+                {tr(group.group)}
               </h3>
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6 md:gap-8">
                 {group.members.map((member, idx) => (
@@ -41,7 +43,7 @@ export default function Team() {
                       {member.name}
                     </p>
                     <p className="text-[10px] uppercase tracking-widest text-brand-lime/80 mt-1">
-                      {member.role}
+                      {tr(member.role)}
                     </p>
                   </motion.div>
                 ))}

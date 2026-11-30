@@ -2,6 +2,9 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { articles } from '../src/data/articles';
 import { projects } from '../src/data/projects';
+import { translate } from '../src/i18n/catalog';
+import { direction, locales, localizedPath, ogLocales, type Locale } from '../src/i18n/locales';
+import { alternateUrls, localizeSchema, localizedUrl } from '../src/i18n/seo';
 
 const SITE_URL = 'https://ilalang.id';
 const DEFAULT_IMAGE = '/images/hero/featured-project.jpg';
@@ -9,11 +12,12 @@ const DIST_DIR = path.resolve('dist');
 const SEO_MARKER = /<!-- SEO_START -->[\s\S]*?<!-- SEO_END -->/;
 
 type Schema = Record<string, unknown>;
+type PageCopy = string | ((locale: Locale) => string);
 
 interface PageDefinition {
   path: string;
-  title: string;
-  description: string;
+  title: PageCopy;
+  description: PageCopy;
   image?: string;
   type?: 'website' | 'article';
   priority: number;
@@ -201,8 +205,8 @@ const projectPages: PageDefinition[] = projects.map((project) => {
   const route = `/portfolio/${project.id}`;
   return {
     path: route,
-    title: `${project.title} | Portofolio Ilalang Architect`,
-    description: project.description ?? `Lihat detail proyek ${project.title} dalam portofolio Ilalang Architect.`,
+    title: locale => translate(locale, '{project} | Ilalang Architect Portfolio', { project: project.title }),
+    description: project.description ?? (locale => translate(locale, 'See how Ilalang Architect designed {project}.', { project: project.title })),
     image: project.image,
     priority: 0.8,
     changefreq: 'monthly',
@@ -230,7 +234,7 @@ const articlePages: PageDefinition[] = articles.map((article) => {
   const route = `/inspiration/${article.id}`;
   return {
     path: route,
-    title: `${article.title} | Ilalang Architect`,
+    title: locale => `${translate(locale, article.title)} | Ilalang Architect`,
     description: article.metaDescription,
     image: article.image,
     type: 'article',
@@ -269,19 +273,26 @@ function escapeHtml(value: string) {
     .replaceAll('"', '&quot;');
 }
 
-function renderSeo(page: PageDefinition) {
-  const canonical = absoluteUrl(page.path);
+function renderCopy(copy: PageCopy, locale: Locale) {
+  return escapeHtml(typeof copy === 'string' ? translate(locale, copy) : copy(locale));
+}
+
+function renderSeo(page: PageDefinition, locale: Locale) {
+  const canonical = localizedUrl(page.path, locale);
   const image = absoluteUrl(page.image ?? DEFAULT_IMAGE);
-  const title = escapeHtml(page.title);
-  const description = escapeHtml(page.description);
-  const schema = JSON.stringify(page.schemas ?? []).replaceAll('<', '\\u003c');
+  const title = renderCopy(page.title, locale);
+  const description = renderCopy(page.description, locale);
+  const schema = JSON.stringify(localizeSchema(page.schemas ?? [], locale)).replaceAll('<', '\\u003c');
+  const alternates = alternateUrls(page.path)
+    .map(({ language, href }) => `    <link rel="alternate" hreflang="${language}" href="${href}" />`).join('\n');
 
   return `<!-- SEO_START -->
     <title>${title}</title>
     <meta name="description" content="${description}" />
     <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
     <link rel="canonical" href="${canonical}" />
-    <meta property="og:locale" content="id_ID" />
+${alternates}
+    <meta property="og:locale" content="${ogLocales[locale]}" />
     <meta property="og:type" content="${page.type ?? 'website'}" />
     <meta property="og:site_name" content="Ilalang Architect" />
     <meta property="og:title" content="${title}" />
@@ -298,12 +309,12 @@ function renderSeo(page: PageDefinition) {
 
 function sitemapXml() {
   const lastModified = new Date().toISOString().slice(0, 10);
-  const urls = pages.map((page) => `  <url>
-    <loc>${absoluteUrl(page.path)}</loc>
+  const urls = pages.flatMap(page => locales.map(locale => `  <url>
+    <loc>${localizedUrl(page.path, locale)}</loc>
     <lastmod>${lastModified}</lastmod>
     <changefreq>${page.changefreq}</changefreq>
     <priority>${page.priority.toFixed(1)}</priority>
-  </url>`).join('\n');
+  </url>`)).join('\n');
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -319,11 +330,15 @@ async function main() {
   }
 
   for (const page of pages) {
-    const html = baseHtml.replace(SEO_MARKER, renderSeo(page));
-    const relativeRoute = page.path.replace(/^\/+|\/+$/g, '');
-    const outputDir = relativeRoute ? path.join(DIST_DIR, relativeRoute) : DIST_DIR;
-    await mkdir(outputDir, { recursive: true });
-    await writeFile(path.join(outputDir, 'index.html'), html);
+    for (const locale of locales) {
+      const html = baseHtml
+        .replace(/<html[^>]*>/, `<html lang="${locale}" dir="${direction(locale)}">`)
+        .replace(SEO_MARKER, () => renderSeo(page, locale));
+      const relativeRoute = localizedPath(page.path, locale).replace(/^\/+|\/+$/g, '');
+      const outputDir = path.join(DIST_DIR, relativeRoute);
+      await mkdir(outputDir, { recursive: true });
+      await writeFile(path.join(outputDir, 'index.html'), html);
+    }
   }
 
   await writeFile(path.join(DIST_DIR, 'sitemap.xml'), sitemapXml());
@@ -332,7 +347,7 @@ async function main() {
     'User-agent: *\nAllow: /\n\nSitemap: https://ilalang.id/sitemap.xml\n',
   );
 
-  console.log(`Generated SEO metadata for ${pages.length} routes.`);
+  console.log(`Generated SEO metadata for ${pages.length * locales.length} localized routes.`);
 }
 
 main().catch((error) => {

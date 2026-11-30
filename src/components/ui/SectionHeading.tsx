@@ -21,7 +21,7 @@ export default function SectionHeading({
   return (
     <div className={cn(
       'mb-12 md:mb-20',
-      centered ? 'text-center' : 'text-left',
+      centered ? 'text-center' : 'text-start',
       className
     )}>
       {subtitle && (

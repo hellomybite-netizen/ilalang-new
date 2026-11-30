@@ -1,6 +1,10 @@
 import { useEffect } from 'react';
+import { useLocale } from '../../i18n/react';
+import { translate } from '../../i18n/catalog';
+import { ogLocales } from '../../i18n/locales';
+import { alternateUrls, localizeSchema, localizedUrl, siteUrl } from '../../i18n/seo';
 
-const SITE_URL = 'https://ilalang.id';
+const SITE_URL = siteUrl;
 const DEFAULT_IMAGE = '/images/hero/featured-project.jpg';
 
 type JsonLd = Record<string, unknown> | Array<Record<string, unknown>>;
@@ -88,25 +92,28 @@ export default function Seo({
   robots = 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1',
   structuredData,
 }: SeoProps) {
+  const locale = useLocale();
+  const localizedTitle = translate(locale, title);
+  const localizedDescription = translate(locale, description);
+
   useEffect(() => {
-    const canonicalUrl = absoluteUrl(path);
+    const canonicalUrl = localizedUrl(path, locale);
     const imageUrl = absoluteUrl(image);
 
-    document.documentElement.lang = 'id';
-    document.title = title;
+    document.title = localizedTitle;
 
-    setMeta('meta[name="description"]', 'name', 'description', description);
+    setMeta('meta[name="description"]', 'name', 'description', localizedDescription);
     setMeta('meta[name="robots"]', 'name', 'robots', robots);
-    setMeta('meta[property="og:title"]', 'property', 'og:title', title);
-    setMeta('meta[property="og:description"]', 'property', 'og:description', description);
+    setMeta('meta[property="og:title"]', 'property', 'og:title', localizedTitle);
+    setMeta('meta[property="og:description"]', 'property', 'og:description', localizedDescription);
     setMeta('meta[property="og:type"]', 'property', 'og:type', type);
     setMeta('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
     setMeta('meta[property="og:image"]', 'property', 'og:image', imageUrl);
-    setMeta('meta[property="og:locale"]', 'property', 'og:locale', 'id_ID');
+    setMeta('meta[property="og:locale"]', 'property', 'og:locale', ogLocales[locale]);
     setMeta('meta[property="og:site_name"]', 'property', 'og:site_name', 'Ilalang Architect');
     setMeta('meta[name="twitter:card"]', 'name', 'twitter:card', 'summary_large_image');
-    setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', title);
-    setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', description);
+    setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', localizedTitle);
+    setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', localizedDescription);
     setMeta('meta[name="twitter:image"]', 'name', 'twitter:image', imageUrl);
 
     let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
@@ -117,6 +124,17 @@ export default function Seo({
     }
     canonical.href = canonicalUrl;
 
+    document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach(link => link.remove());
+    if (!robots.includes('noindex')) {
+      for (const { language, href } of alternateUrls(path)) {
+        const alternate = document.createElement('link');
+        alternate.rel = 'alternate';
+        alternate.hreflang = language;
+        alternate.href = href;
+        document.head.appendChild(alternate);
+      }
+    }
+
     const previousSchema = document.getElementById('page-structured-data');
     previousSchema?.remove();
 
@@ -124,10 +142,10 @@ export default function Seo({
       const schema = document.createElement('script');
       schema.id = 'page-structured-data';
       schema.type = 'application/ld+json';
-      schema.textContent = JSON.stringify(structuredData);
+      schema.textContent = JSON.stringify(localizeSchema(structuredData, locale));
       document.head.appendChild(schema);
     }
-  }, [description, image, path, robots, structuredData, title, type]);
+  }, [image, locale, localizedDescription, localizedTitle, path, robots, structuredData, type]);
 
   return null;
 }

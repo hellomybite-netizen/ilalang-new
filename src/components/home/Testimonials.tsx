@@ -1,3 +1,4 @@
+import { useTranslation } from '../../i18n/react';
 import { motion } from 'motion/react';
 import SectionHeading from '../ui/SectionHeading';
 
@@ -20,13 +21,14 @@ const testimonials = [
 ];
 
 export default function Testimonials() {
+  const tr = useTranslation();
   return (
     <section className="py-24 px-6 md:px-12 bg-brand-dark text-brand-beige overflow-hidden">
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row gap-20 items-center">
         <div className="md:w-1/3">
           <SectionHeading 
-            subtitle="Klien Kami" 
-            title="Voices of Satisfaction" 
+            subtitle={tr("Klien Kami")}
+            title={tr("Voices of Satisfaction")}
             className="text-white mb-0"
           />
         </div>
@@ -39,15 +41,15 @@ export default function Testimonials() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.2 }}
-              className="relative pl-12 border-l border-brand-earth/30"
+              className="relative ps-12 border-s border-brand-earth/30"
             >
-              <span className="font-sans text-6xl text-brand-earth absolute -top-4 -left-6 opacity-40">“</span>
+              <span className="font-sans text-6xl text-brand-earth absolute -top-4 -start-6 opacity-40">“</span>
               <p className="text-xl md:text-2xl font-sans font-light mb-6 leading-relaxed opacity-90">
-                {t.quote}
+                {tr(t.quote)}
               </p>
               <div>
                 <p className="font-display font-bold text-sm tracking-widest uppercase">{t.author}</p>
-                <p className="text-[10px] uppercase tracking-widest text-brand-earth mt-1 font-bold">{t.role}</p>
+                <p className="text-[10px] uppercase tracking-widest text-brand-earth mt-1 font-bold">{tr(t.role)}</p>
               </div>
             </motion.div>
           ))}

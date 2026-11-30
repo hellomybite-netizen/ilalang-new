@@ -1,6 +1,6 @@
+import { Link, useTranslation } from '../i18n/react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
 import SectionHeading from '../components/ui/SectionHeading';
 import { cn } from '@/src/lib/utils';
 import { ArrowUpRight } from 'lucide-react';
@@ -13,6 +13,7 @@ const portfolioSchema = breadcrumbSchema([
 ]);
 
 export default function Portfolio() {
+  const tr = useTranslation();
   const [activeCategory, setActiveCategory] = useState('All');
 
   const filteredProjects = activeCategory === 'All' 
@@ -30,8 +31,8 @@ export default function Portfolio() {
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
           <SectionHeading 
-            subtitle="Archive & Exploration" 
-            title="Portfolio Collection" 
+            subtitle={tr("Archive & Exploration")}
+            title={tr("Portfolio Collection")}
             className="mb-0"
             level="h1"
           />
@@ -49,7 +50,7 @@ export default function Portfolio() {
                     : "bg-transparent text-brand-dark border-brand-dark/10 hover:border-brand-earth"
                 )}
               >
-                {cat}
+                {tr(cat)}
               </button>
             ))}
           </div>
@@ -84,7 +85,7 @@ export default function Portfolio() {
                         {project.title}
                       </h3>
                       <p className="text-[10px] uppercase tracking-widest font-bold opacity-60 mt-1">
-                        {project.category}
+                        {tr(project.category)}
                       </p>
                     </div>
                     <ArrowUpRight className="w-5 h-5 opacity-0 group-hover:opacity-100 transition-all -translate-x-2 group-hover:translate-x-0 group-hover:-translate-y-1" />

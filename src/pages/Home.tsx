@@ -1,6 +1,6 @@
+import { Link, useTranslation } from '../i18n/react';
 import { motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
 import Hero from '../components/home/Hero';
 import Showcase from '../components/home/Showcase';
 import Values from '../components/home/Values';
@@ -10,6 +10,7 @@ import Seo, { organizationSchema, websiteSchema } from '../components/seo/Seo';
 const homeSchemas = [organizationSchema, websiteSchema];
 
 export default function Home() {
+  const tr = useTranslation();
   return (
     <>
       <Seo
@@ -31,17 +32,17 @@ export default function Home() {
               viewport={{ once: true }}
             >
               <span className="text-[10px] uppercase tracking-[0.5em] font-bold text-brand-earth mb-8 block">
-                Ready to manifest your vision?
+                {tr("Ready to manifest your vision?")}
               </span>
               <h2 className="text-5xl md:text-7xl font-display font-medium tracking-tighter mb-12">
-                Start Your Project <br />
-                <span className="font-sans font-light opacity-60">With Ilalang Today</span>
+                {tr("Start Your Project")}{' '}<br />
+                <span className="font-sans font-light opacity-60">{tr("With Ilalang Today")}</span>
               </h2>
               <Link 
                 to="/contact"
                 className="inline-flex items-center gap-4 px-12 py-6 bg-brand-dark text-white uppercase tracking-[0.2em] font-bold text-sm hover:bg-brand-earth transition-all group"
               >
-                Get Free Consultation
+                {tr("Get Free Consultation")}
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-2 transition-transform" />
               </Link>
             </motion.div>

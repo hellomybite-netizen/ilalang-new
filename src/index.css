@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -11,6 +11,18 @@
   h1, h2, h3, h4, h5, h6 {
     @apply font-display tracking-tight text-brand-dark;
   }
+}
+
+:lang(ar) :is(body, .font-sans, .font-display, h1, h2, h3, h4, h5, h6) {
+  font-family: 'Noto Sans Arabic', Tahoma, sans-serif;
+}
+
+[dir='rtl'] body * {
+  letter-spacing: normal;
+}
+
+[dir='rtl'] :is(.lucide-arrow-left, .lucide-arrow-right, .lucide-arrow-up-right, .lucide-send) {
+  scale: -1 1;
 }
 
 /* Custom scrollbar */

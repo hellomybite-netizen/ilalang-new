@@ -1,3 +1,4 @@
+import { useTranslation } from '../../i18n/react';
 import { motion } from 'motion/react';
 import { PenTool, Target, Compass, Layers } from 'lucide-react';
 import SectionHeading from '../ui/SectionHeading';
@@ -26,13 +27,14 @@ const values = [
 ];
 
 export default function Values() {
+  const tr = useTranslation();
   return (
     <section className="py-24 px-6 md:px-12">
       <div className="max-w-7xl mx-auto">
         <SectionHeading 
           centered 
-          subtitle="Our Value" 
-          title="The Foundation of Ilalang" 
+          subtitle={tr("Our Value")}
+          title={tr("The Foundation of Ilalang")}
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
@@ -48,9 +50,9 @@ export default function Values() {
               <div className="text-brand-earth mb-8 group-hover:scale-110 transition-transform origin-left duration-500">
                 {value.icon}
               </div>
-              <h3 className="text-xl font-display font-bold mb-4 tracking-tight">{value.title}</h3>
+              <h3 className="text-xl font-display font-bold mb-4 tracking-tight">{tr(value.title)}</h3>
               <p className="text-sm text-brand-dark/60 leading-relaxed">
-                {value.description}
+                {tr(value.description)}
               </p>
             </motion.div>
           ))}
