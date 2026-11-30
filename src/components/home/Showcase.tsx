@@ -2,6 +2,7 @@ import { Link, useTranslation } from '../../i18n/react';
 import { motion } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 import SectionHeading from '../ui/SectionHeading';
+import { drSaniaHouse } from '../../data/projects';
 
 const featuredProjects = [
   {
@@ -21,11 +22,11 @@ const featuredProjects = [
     gridArea: "lg:col-span-4 lg:row-span-1"
   },
   {
-    id: "reven-leather",
-    title: "Reven Leather",
-    category: "Commercial",
+    id: drSaniaHouse.id,
+    title: drSaniaHouse.title,
+    category: "Residential Project",
     image: "/images/showcase/reven-leather-house.jpg",
-    location: "Malang",
+    location: "Surabaya",
     gridArea: "lg:col-span-4 lg:row-span-1"
   }
 ];

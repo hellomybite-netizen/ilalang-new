@@ -1,6 +1,7 @@
 import { Link, useTranslation } from '../../i18n/react';
 import { motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
+import { drSaniaHouse } from '../../data/projects';
 
 export default function Hero() {
   const tr = useTranslation();
@@ -66,16 +67,21 @@ export default function Hero() {
             transition={{ duration: 1.2 }}
             className="bg-[#EAE8E4] w-full h-full rounded-se-[80px] md:rounded-se-[120px] overflow-hidden relative group"
            >
-              <img
-                src="/images/hero/featured-project.jpg"
-                alt={tr("Modern Architecture")}
-                className="w-full h-full object-cover grayscale brightness-90 group-hover:grayscale-0 transition-all duration-1000"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
-              <div className="absolute bottom-6 start-6 md:bottom-8 md:start-8 text-white">
-                <div className="text-[10px] uppercase tracking-widest opacity-80">{tr("Featured Project")}</div>
-                <div className="text-lg md:text-xl font-sans font-light">The Sunken Residence, Batu</div>
-              </div>
+              <Link
+                to={`/portfolio/${drSaniaHouse.id}`}
+                className="block h-full focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white"
+              >
+                <img
+                  src="/images/hero/featured-project.jpg"
+                  alt=""
+                  className="w-full h-full object-cover grayscale brightness-90 group-hover:grayscale-0 transition-all duration-1000"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
+                <div className="absolute bottom-6 start-6 md:bottom-8 md:start-8 text-white">
+                  <div className="text-[10px] uppercase tracking-widest opacity-80">{tr("Residential Project")}</div>
+                  <div className="text-lg md:text-xl font-sans font-light">{drSaniaHouse.title}</div>
+                </div>
+              </Link>
            </motion.div>
            
            <div className="hidden md:grid grid-rows-2 gap-4 h-full min-h-0">

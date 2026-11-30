@@ -10,6 +10,20 @@ export interface Project {
 
 export const categories = ['All', 'Educational', 'Commercial', 'Sport', 'Housing Project', 'Residential', 'Religious'];
 
+export const drSaniaHouse: Project = {
+  id: "dr-sania-house",
+  title: "Dr. Sania House",
+  category: "Residential",
+  image: "/images/portfolio/dr-sania-house/01.jpg",
+  aspect: "aspect-[3/2]",
+  description: "Hunian urban kontemporer di Surabaya dengan volume geometris bersih, overhang dalam, dan perpaduan batu alam, kayu hangat, serta kaca lebar — menyeimbangkan privasi dan keterbukaan untuk merespons iklim tropis.",
+  gallery: [
+    "/images/portfolio/dr-sania-house/01.jpg",
+    "/images/portfolio/dr-sania-house/02.jpg",
+    "/images/portfolio/dr-sania-house/03.jpg"
+  ]
+};
+
 export const projects: Project[] = [
   {
     id: "insan-cendikia-madani",
@@ -197,19 +211,7 @@ export const projects: Project[] = [
       "/images/portfolio/geoffry-residence-malang/03.jpg"
     ]
   },
-  {
-    id: "dr-sania-house",
-    title: "Dr. Sania House",
-    category: "Residential",
-    image: "/images/portfolio/dr-sania-house/01.jpg",
-    aspect: "aspect-[3/2]",
-    description: "Hunian urban kontemporer di Surabaya dengan volume geometris bersih, overhang dalam, dan perpaduan batu alam, kayu hangat, serta kaca lebar — menyeimbangkan privasi dan keterbukaan untuk merespons iklim tropis.",
-    gallery: [
-      "/images/portfolio/dr-sania-house/01.jpg",
-      "/images/portfolio/dr-sania-house/02.jpg",
-      "/images/portfolio/dr-sania-house/03.jpg"
-    ]
-  },
+  drSaniaHouse,
   {
     id: "nirwana-house-bogor",
     title: "Nirwana House, Bogor",

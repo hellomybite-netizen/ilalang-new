@@ -29,8 +29,7 @@ Efficient¦Efisien¦كفاءة
 Budget-conscious design¦Desain yang mempertimbangkan anggaran¦تصميم يراعي ميزانيتك
 End-to-End¦Menyeluruh¦خدمة متكاملة
 Seamless execution¦Pelaksanaan yang terkoordinasi¦تنفيذ منسق
-Modern Architecture¦Arsitektur Modern¦عمارة حديثة
-Featured Project¦Proyek Unggulan¦مشروع مختار
+Residential Project¦Proyek Residensial¦مشروع سكني
 Interior¦Interior¦تصميم داخلي
 Interior Design¦Desain Interior¦التصميم الداخلي
 Commercial¦Komersial¦تجاري
