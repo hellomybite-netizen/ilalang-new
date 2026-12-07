@@ -64,6 +64,15 @@
         }
       })(window.location);
     </script>
+    <!-- GA4 page measurement for ilalang.id -->
+    <script>
+      if (/^(www\.)?ilalang\.id$/i.test(window.location.hostname)) {
+        gtag('config', 'G-C8FSPRJ9JQ', {
+          allow_google_signals: false,
+          allow_ad_personalization_signals: false
+        });
+      }
+    </script>
   </head>
   <body>
     <noscript><img height="1" width="1" style="display:none"
@@ -74,4 +83,3 @@
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-
