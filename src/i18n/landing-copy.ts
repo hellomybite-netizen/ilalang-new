@@ -4,6 +4,15 @@ Featured Residential¦Hunian Unggulan¦مشروع سكني مختار
 Selected Residential Works¦Karya Residensial Pilihan¦مختارات من مشاريعنا السكنية
 `,
   id: `
+Sesuai Kebutuhan dan Anggaran Anda¦Designed Around Your Needs and Budget¦مصممة وفق احتياجاتك وميزانيتك
+Rencanakan rumah dari tata ruang, konsep 3D, hingga gambar teknis bersama Ilalang Architect. Diskusikan lokasi, kebutuhan keluarga, dan kisaran anggaran Anda sejak awal.¦Plan your home with Ilalang Architect, from layout and 3D concepts to technical drawings. Discuss your site, family needs, and budget from the start.¦خطط لمنزلك مع Ilalang Architect، من توزيع المساحات والمفاهيم ثلاثية الأبعاد إلى الرسومات الفنية. ناقش الموقع واحتياجات الأسرة والميزانية منذ البداية.
+Konsultasi Gratis via WhatsApp¦Free Consultation via WhatsApp¦استشارة مجانية عبر واتساب
+Panduan Biaya Desain¦Design Fee Guide¦دليل تكاليف التصميم
+Siapkan 3 informasi untuk konsultasi awal:¦Bring these three details to your initial consultation:¦حضّر هذه المعلومات الثلاث للاستشارة الأولية:
+Lokasi dan luas lahan¦Site location and size¦موقع الأرض ومساحتها
+Kebutuhan ruang dan referensi desain¦Space requirements and design references¦احتياجات المساحات ومراجع التصميم
+Kisaran anggaran proyek (bila sudah ada)¦Project budget range (if available)¦نطاق ميزانية المشروع (إن توفر)
+Lihat Proyek Rumah Karya Ilalang¦Explore Ilalang's Residential Projects¦استكشف مشاريع إيلالانغ السكنية
 Halo Ilalang Architect, saya tertarik konsultasi desain rumah mewah. Lokasi proyek saya di ... dan luas lahannya sekitar ... m².¦Hello Ilalang Architect, I'd like to discuss a luxury home design. My project is in ... and the site is about ... m².¦مرحباً Ilalang Architect، أود استشارتكم بشأن تصميم منزل فاخر. يقع مشروعي في ... وتبلغ مساحة الأرض نحو ... م².
 Tampak depan terlihat menarik, tetapi alur ruang tidak sesuai rutinitas keluarga.¦The façade looks good, but the layout does not fit the family's daily routine.¦تبدو الواجهة جذابة، لكن توزيع المساحات لا يلائم روتين الأسرة.
 Material mahal dipilih tanpa mempertimbangkan iklim, perawatan, dan usia pakai.¦Expensive materials are chosen without considering climate, maintenance, or durability.¦تُختار مواد مرتفعة الثمن دون مراعاة المناخ والصيانة والعمر الافتراضي.

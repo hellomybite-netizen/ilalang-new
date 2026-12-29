@@ -177,15 +177,14 @@ function WhatsAppCta({ position, inverse = false }: { position: string; inverse?
       target="_blank"
       rel="noopener noreferrer"
       onClick={() => trackWhatsAppClick(position)}
-      className={`inline-flex items-center justify-center gap-3 px-7 py-4 text-[10px] font-bold uppercase tracking-[0.18em] transition-all duration-300 group sm:px-9 sm:py-5 ${
+      className={`inline-flex items-center justify-center gap-3 px-5 py-4 text-[10px] font-bold uppercase tracking-[0.12em] transition-all duration-300 group sm:px-6 sm:py-5 ${
         inverse
           ? 'bg-brand-beige text-brand-dark hover:bg-white'
           : 'bg-brand-dark text-white hover:bg-brand-earth'
       }`}
     >
       <MessageCircle className="h-4 w-4" />
-      <span className="sm:hidden">{tr("Konsultasi WhatsApp")}</span>
-      <span className="hidden sm:inline">{tr("Konsultasikan Rumah Anda")}</span>
+      <span>{tr("Konsultasi Gratis via WhatsApp")}</span>
       <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
     </a>
   );
@@ -214,22 +213,21 @@ export default function LuxuryHouseArchitect() {
             <span className="mb-5 block text-[10px] font-bold uppercase tracking-[0.32em] text-brand-earth">
               {tr("Jasa Arsitek Rumah Mewah • Indonesia")}
             </span>
-            <h1 className="max-w-3xl text-[40px] font-medium leading-[1.04] tracking-[-0.05em] text-brand-dark sm:text-5xl md:text-6xl lg:text-[74px]">
-              {tr("Rumah Mewah yang Benar-Benar")}{' '}
-              <span className="font-light text-brand-dark/55">{tr("Mencerminkan Anda")}</span>
+            <h1 className="max-w-3xl text-[40px] font-medium leading-[1.04] tracking-[-0.05em] text-brand-dark sm:text-5xl md:text-6xl lg:text-[64px]">
+              {tr("Jasa Arsitek Rumah Mewah")}{' '}
+              <span className="font-light text-brand-dark/55">{tr("Sesuai Kebutuhan dan Anggaran Anda")}</span>
             </h1>
             <p className="mt-7 max-w-xl text-sm leading-7 text-brand-dark/65 md:text-base">
-              {tr("Ilalang Architect merancang hunian yang tidak berhenti di fasad—tata ruang dibangun dari cara Anda hidup, respons terhadap iklim tropis, dan keputusan material yang terukur sejak awal.")}
+              {tr("Rencanakan rumah dari tata ruang, konsep 3D, hingga gambar teknis bersama Ilalang Architect. Diskusikan lokasi, kebutuhan keluarga, dan kisaran anggaran Anda sejak awal.")}
             </p>
 
-            <div className="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center">
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
               <WhatsAppCta position="hero" />
               <a
                 href="#portfolio-rumah"
                 className="inline-flex items-center justify-center px-7 py-4 text-[10px] font-bold uppercase tracking-[0.18em] text-brand-dark ring-1 ring-brand-dark/20 transition-colors hover:bg-white sm:px-9 sm:py-5"
               >
-                <span className="sm:hidden">{tr("Lihat Portofolio")}</span>
-                <span className="hidden sm:inline">{tr("Lihat Proyek Residensial")}</span>
+                <span>{tr("Lihat Portofolio")}</span>
               </a>
             </div>
 
@@ -264,7 +262,7 @@ export default function LuxuryHouseArchitect() {
                 <p className="mt-2 max-w-sm text-xs leading-5 text-white/70">{tr("Contemporary Tropical dengan courtyard sebagai titik fokus hijau.")}</p>
               </div>
             </div>
-            <div className="absolute -bottom-7 -start-4 hidden max-w-[220px] bg-white p-5 shadow-xl md:block md:-start-10 md:p-7">
+            <div className="absolute start-5 top-5 hidden max-w-[180px] bg-white p-4 shadow-xl md:block md:p-5">
               <p className="text-[9px] font-bold uppercase tracking-[0.25em] text-brand-earth">{tr("Better Design, Better Value")}</p>
               <p className="mt-3 text-sm leading-6 text-brand-dark/70">{tr("Keindahan, kenyamanan, dan keterbangunan dipikirkan sebagai satu kesatuan.")}</p>
             </div>
@@ -279,6 +277,72 @@ export default function LuxuryHouseArchitect() {
           <span>{tr("Melayani proyek di berbagai kota")}</span>
           <span className="hidden h-1 w-1 rounded-full bg-brand-earth md:block" />
           <span>{tr("Arsitektur • Interior • Design & Build")}</span>
+        </div>
+      </section>
+
+      <section id="biaya-desain" className="scroll-mt-28 bg-brand-beige px-6 py-10 md:px-12 md:py-16">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 border-y border-brand-border py-8 md:grid-cols-12 md:items-center md:gap-12 md:py-12">
+          <div className="md:col-span-7">
+            <span className="mb-3 block text-[10px] font-bold uppercase tracking-[0.25em] text-brand-earth">{tr("Panduan Biaya Desain")}</span>
+            <h2 className="text-3xl font-medium leading-tight tracking-tight text-brand-dark md:text-4xl">{tr("Berapa biaya jasa arsitek rumah mewah?")}</h2>
+            <p className="mt-4 max-w-xl text-sm leading-7 text-brand-dark/70">{tr("Biaya bergantung pada luas, kompleksitas, lokasi, serta ruang lingkup layanan. Setelah kebutuhan awal dipahami, tim kami dapat menjelaskan lingkup kerja dan estimasi yang relevan secara transparan.")}</p>
+          </div>
+          <div className="border border-brand-border bg-white p-5 md:col-span-5 md:p-7">
+            <p className="mb-4 text-sm font-semibold text-brand-dark">{tr("Siapkan 3 informasi untuk konsultasi awal:")}</p>
+            <ul className="mb-5 space-y-2.5 text-sm leading-6 text-brand-dark/70">
+              {["Lokasi dan luas lahan", "Kebutuhan ruang dan referensi desain", "Kisaran anggaran proyek (bila sudah ada)"].map((item) => (
+                <li key={item} className="flex items-start gap-2">
+                  <Check className="mt-1 h-4 w-4 shrink-0 text-brand-earth" />
+                  <span>{tr(item)}</span>
+                </li>
+              ))}
+            </ul>
+            <WhatsAppCta position="cost" />
+          </div>
+        </div>
+      </section>
+
+      <section id="portfolio-rumah" className="scroll-mt-28 px-6 py-12 md:px-12 md:py-20">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-10 max-w-3xl md:mb-16">
+            <span className="mb-5 block text-[10px] font-bold uppercase tracking-[0.32em] text-brand-earth">{tr("Selected Residential Works")}</span>
+            <h2 className="text-4xl font-medium leading-tight tracking-tight md:text-5xl">{tr("Lihat Proyek Rumah Karya Ilalang")}</h2>
+          </div>
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
+            {featuredProjects.map((project, index) => (
+              <motion.article
+                key={project.id}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.1 }}
+                className={`group ${index === 2 ? 'hidden lg:block' : ''}`}
+              >
+                <Link to={`/portfolio/${project.id}`}>
+                  <div className="aspect-[4/3] overflow-hidden bg-brand-border md:aspect-[4/5]">
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div className="mt-5 flex items-start justify-between gap-4">
+                    <div>
+                      <h3 className="text-xl font-medium transition-colors group-hover:text-brand-earth">{project.title}</h3>
+                      <p className="mt-2 line-clamp-2 text-xs leading-6 text-brand-dark/55 md:line-clamp-3">{tr(project.description ?? '')}</p>
+                    </div>
+                    <ArrowRight className="mt-1 h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1" />
+                  </div>
+                </Link>
+              </motion.article>
+            ))}
+          </div>
+          <div className="mt-12 text-center">
+            <Link to="/portfolio" className="inline-flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.2em] text-brand-dark underline decoration-brand-earth/40 underline-offset-8 hover:text-brand-earth">
+              {tr("Lihat Seluruh Portofolio")}{' '}<ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -362,50 +426,6 @@ export default function LuxuryHouseArchitect() {
         </div>
       </section>
 
-      <section id="portfolio-rumah" className="scroll-mt-28 px-6 py-16 md:px-12 md:py-32">
-        <div className="mx-auto max-w-7xl">
-          <div className="mb-10 max-w-3xl md:mb-16">
-            <span className="mb-5 block text-[10px] font-bold uppercase tracking-[0.32em] text-brand-earth">{tr("Selected Residential Works")}</span>
-            <h2 className="text-4xl font-medium leading-tight tracking-tight md:text-5xl">{tr("Rumah yang dirancang untuk konteks dan penghuninya.")}</h2>
-          </div>
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-            {featuredProjects.map((project, index) => (
-              <motion.article
-                key={project.id}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className={`group ${index === 2 ? 'hidden lg:block' : ''}`}
-              >
-                <Link to={`/portfolio/${project.id}`}>
-                  <div className="aspect-[4/3] overflow-hidden bg-brand-border md:aspect-[4/5]">
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                      loading="lazy"
-                    />
-                  </div>
-                  <div className="mt-5 flex items-start justify-between gap-4">
-                    <div>
-                      <h3 className="text-xl font-medium transition-colors group-hover:text-brand-earth">{project.title}</h3>
-                      <p className="mt-2 hidden line-clamp-3 text-xs leading-6 text-brand-dark/55 md:block">{tr(project.description ?? '')}</p>
-                    </div>
-                    <ArrowRight className="mt-1 h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1" />
-                  </div>
-                </Link>
-              </motion.article>
-            ))}
-          </div>
-          <div className="mt-12 text-center">
-            <Link to="/portfolio" className="inline-flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.2em] text-brand-dark underline decoration-brand-earth/40 underline-offset-8 hover:text-brand-earth">
-              {tr("Lihat Seluruh Portofolio")}{' '}<ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
       <section className="bg-white px-6 py-16 md:px-12 md:py-32">
         <div className="mx-auto max-w-7xl">
           <div className="grid grid-cols-1 gap-16 lg:grid-cols-12">
@@ -479,7 +499,7 @@ export default function LuxuryHouseArchitect() {
           </div>
           <div className="lg:col-span-7">
             {faqs.map((faq, index) => (
-              <details key={faq.question} className={`group border-t border-brand-border py-5 last:border-b md:py-6 ${index > 2 ? 'hidden md:block' : ''}`}>
+              <details key={faq.question} className={`group border-t border-brand-border py-5 last:border-b md:py-6 ${index === 3 ? 'hidden md:block' : ''}`}>
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-start text-lg font-medium marker:content-none">
                   {tr(faq.question)}
                   <span className="text-2xl font-light text-brand-earth transition-transform group-open:rotate-45">+</span>
