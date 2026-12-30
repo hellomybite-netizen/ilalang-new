@@ -3,6 +3,7 @@ import { useEffect, useLayoutEffect } from 'react';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import WhatsAppButton from '../ui/WhatsAppButton';
+import IlalangAdsLanding from '../../pages/IlalangAdsLanding';
 import { direction } from '../../i18n/locales';
 import { useLocale, usePagePath } from '../../i18n/react';
 
@@ -25,6 +26,9 @@ export default function Layout() {
     }
     window.scrollTo(0, 0);
   }, [location]);
+
+  // Only the Indonesian Search Ads landing gets the approved V3 layout.
+  if (isLuxuryHouseLanding && locale === "id") return <IlalangAdsLanding />;
 
   return (
     <div className="flex flex-col min-h-dvh">
