@@ -73,3 +73,6 @@
 .ilalang-ads-v3 .card img,.ilalang-ads-v3 .person img {height:auto;object-fit:cover;}
 .ilalang-ads-v3 [id] {scroll-margin-top:16px;}
 @media(max-width:640px){.ilalang-ads-v3 .hero-copy {padding-bottom:29px}}
+
+/* Preserve the header CTA when collapsing navigation links on small screens. */
+@media(max-width:900px){.ilalang-ads-v3 .navlinks>a.btn{display:inline-flex}}
